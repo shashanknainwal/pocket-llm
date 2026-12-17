@@ -42,7 +42,7 @@ To test on a phone on the same Wi-Fi, open the "Network" URL Vite prints. WebGPU
 
 ## Deploy (free)
 
-**GitHub Pages:** push to `main`. `.github/workflows/deploy.yml` builds and publishes the app. Turn it on once under *Settings → Pages → Source: GitHub Actions*.
+**GitHub Pages:** push to `main`. `.github/workflows/deploy.yml` builds the app and publishes it to the `gh-pages` branch, which Pages serves. If the site does not appear, set *Settings → Pages → Source* to *Deploy from a branch*, then pick `gh-pages`, folder `/ (root)`.
 
 **Netlify / Cloudflare Pages:** set the build command to `npm run build` and the output folder to `dist`. `public/_headers` sets the isolation headers.
 
