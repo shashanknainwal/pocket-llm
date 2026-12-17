@@ -75,4 +75,4 @@ The app checks the device and pre-selects the best fit automatically.
 
 ## Author
 
-Built by [Shashank Nainwal](https://github.com/shashanknainwal).
+Built by **Shashank Nainwal**: [LinkedIn](https://www.linkedin.com/in/shashanknainwal/) · [GitHub](https://github.com/shashanknainwal)

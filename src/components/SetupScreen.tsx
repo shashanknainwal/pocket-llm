@@ -111,9 +111,14 @@ export function SetupScreen({ llm, onInstall, preselectId }: { llm: LLM; onInsta
                 {SITE.author}
               </a>
             </span>
-            <a href={SITE.repo} className="underline-offset-4 hover:text-ink hover:underline">
-              Open source on GitHub
-            </a>
+            <span className="flex gap-4">
+              <a href={SITE.linkedin} className="underline-offset-4 hover:text-ink hover:underline" rel="me">
+                LinkedIn
+              </a>
+              <a href={SITE.repo} className="underline-offset-4 hover:text-ink hover:underline">
+                Open source on GitHub
+              </a>
+            </span>
           </footer>
         </div>
       </div>

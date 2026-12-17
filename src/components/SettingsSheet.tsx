@@ -177,9 +177,14 @@ export function SettingsSheet({
               {SITE.author}
             </a>
           </span>
-          <a href={SITE.repo} className="hover:text-ink hover:underline">
-            Source code
-          </a>
+          <span className="flex gap-4">
+            <a href={SITE.linkedin} className="hover:text-ink hover:underline" rel="me">
+              LinkedIn
+            </a>
+            <a href={SITE.repo} className="hover:text-ink hover:underline">
+              Source code
+            </a>
+          </span>
         </div>
       </section>
     </Sheet>

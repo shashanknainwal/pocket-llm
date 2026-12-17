@@ -3,7 +3,9 @@ export const SITE = {
   url: 'https://shashanknainwal.github.io/pocket-llm/',
   repo: 'https://github.com/shashanknainwal/pocket-llm',
   author: 'Shashank Nainwal',
-  authorUrl: 'https://github.com/shashanknainwal',
+  authorUrl: 'https://www.linkedin.com/in/shashanknainwal/',
+  github: 'https://github.com/shashanknainwal',
+  linkedin: 'https://www.linkedin.com/in/shashanknainwal/',
 };
 
 /** Plain-language answers to the questions people actually search for; shown on the setup screen. */

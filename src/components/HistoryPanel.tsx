@@ -70,6 +70,10 @@ export function HistoryPanel({ chats, onNavigate, onDelete }: { chats: Chats; on
           <a href={SITE.authorUrl} className="font-medium text-muted hover:text-ink" rel="author">
             {SITE.author}
           </a>
+          {' · '}
+          <a href={SITE.linkedin} className="text-muted hover:text-ink" rel="me">
+            LinkedIn
+          </a>
         </div>
       </div>
     </div>
