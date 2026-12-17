@@ -3,9 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Pocket LLM: Private AI Chat That Runs Offline on Your Phone</title>
+    <meta name="description" content="Run an AI language model directly on your iPhone or Android phone. Free, private and offline: no account, no server, nothing leaves your device. Llama 3.2, Qwen2.5, Gemma 3 and more." />
+    <meta name="author" content="Shashank Nainwal" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://shashanknainwal.github.io/pocket-llm/" />
+
+    <!-- Social previews (WhatsApp, LinkedIn, X, iMessage, Slack) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocket LLM" />
+    <meta property="og:title" content="Pocket LLM: Private AI chat that runs offline on your phone" />
+    <meta property="og:description" content="A free, open-source AI assistant that runs entirely on your phone. No account, no server, works in airplane mode." />
+    <meta property="og:url" content="https://shashanknainwal.github.io/pocket-llm/" />
+    <meta property="og:image" content="https://shashanknainwal.github.io/pocket-llm/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pocket LLM: an AI assistant that runs on your phone, private and offline." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pocket LLM: Private AI chat that runs offline on your phone" />
+    <meta name="twitter:description" content="A free, open-source AI assistant that runs entirely on your phone. No account, no server, works in airplane mode." />
+    <meta name="twitter:image" content="https://shashanknainwal.github.io/pocket-llm/og-image.png" />
+
+    <!-- App install -->
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="A private AI assistant that runs entirely on your phone. No server, no account, works offline." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -13,11 +34,63 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
-    <title>Pocket LLM</title>
+
+    <!-- Structured data: tells Google what this is and who built it -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://shashanknainwal.github.io/pocket-llm/#website",
+            "name": "Pocket LLM",
+            "url": "https://shashanknainwal.github.io/pocket-llm/",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://github.com/shashanknainwal#person",
+            "name": "Shashank Nainwal",
+            "url": "https://github.com/shashanknainwal",
+            "sameAs": ["https://github.com/shashanknainwal"]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Pocket LLM",
+            "url": "https://shashanknainwal.github.io/pocket-llm/",
+            "description": "A private AI assistant that runs open-source language models entirely on your phone, offline, in the browser.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "iOS, Android, Windows, macOS, Linux",
+            "browserRequirements": "Requires a modern browser with WebAssembly. WebGPU recommended.",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "image": "https://shashanknainwal.github.io/pocket-llm/og-image.png",
+            "author": { "@id": "https://github.com/shashanknainwal#person" },
+            "creator": { "@id": "https://github.com/shashanknainwal#person" },
+            "codeRepository": "https://github.com/shashanknainwal/pocket-llm",
+            "featureList": [
+              "Runs offline after a one-time model download",
+              "No account and no server: messages never leave the device",
+              "GPU acceleration with WebGPU, CPU fallback on other phones",
+              "Models: Llama 3.2, Qwen2.5, Gemma 3, SmolLM2",
+              "Installable to the home screen"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Pocket LLM needs JavaScript to run the model on your device.</noscript>
+    <div id="root">
+      <!-- Shown until the app starts, and readable by crawlers that don't run JavaScript. -->
+      <main style="max-width:640px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.55">
+        <h1 style="font-size:34px;line-height:1.1;margin:0 0 12px">Pocket LLM: an AI assistant that runs on your phone</h1>
+        <p>Run an open-source AI language model directly on your iPhone or Android phone. It downloads once, then works offline. There's no account and no server, and nothing you type leaves your device.</p>
+        <p>Supported models: Llama 3.2, Qwen2.5, Gemma 3 and SmolLM2. It runs on the GPU with WebGPU and falls back to the CPU on other phones.</p>
+        <p>Built by <a href="https://github.com/shashanknainwal">Shashank Nainwal</a>. <a href="https://github.com/shashanknainwal/pocket-llm">Open source on GitHub</a>.</p>
+      </main>
+    </div>
+    <noscript>Pocket LLM needs JavaScript to run the AI model on your device.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

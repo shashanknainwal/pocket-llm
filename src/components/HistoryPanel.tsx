@@ -2,6 +2,7 @@ import { MessageSquare, Plus, Trash2 } from 'lucide-react';
 import type { Chats } from '../hooks/useChats';
 import { relativeTime } from '../lib/format';
 import { Button, Logo } from './ui';
+import { SITE } from '../lib/site';
 
 /** Chat history: a slide-in drawer on phones, a fixed sidebar on desktop. */
 export function HistoryPanel({ chats, onNavigate, onDelete }: { chats: Chats; onNavigate?: () => void; onDelete: (id: string) => void }) {
@@ -62,7 +63,15 @@ export function HistoryPanel({ chats, onNavigate, onDelete }: { chats: Chats; on
           </ul>
         )}
       </nav>
-      <div className="pb-safe border-t border-line px-4 py-3 text-xs text-faint">Everything runs locally. Nothing is uploaded.</div>
+      <div className="pb-safe border-t border-line px-4 py-3 text-xs text-faint">
+        <div>Everything runs locally. Nothing is uploaded.</div>
+        <div className="mt-1">
+          Built by{' '}
+          <a href={SITE.authorUrl} className="font-medium text-muted hover:text-ink" rel="author">
+            {SITE.author}
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

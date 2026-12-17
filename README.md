@@ -65,3 +65,14 @@ The app checks the device and pre-selects the best fit automatically.
 - These are small models. They're good for drafting, summarising and Q&A, but they make factual mistakes.
 - The first download is 0.4–2 GB per model. It resumes if interrupted.
 - iOS may evict site storage if the app goes unused for weeks, so installing to the Home Screen is recommended.
+
+## Search and sharing (SEO)
+
+- **Head tags:** a search-friendly title and description, a canonical URL, and Open Graph/Twitter tags with a 1200×630 preview image (`public/og-image.png`).
+- **Structured data:** JSON-LD (`WebSite`, `WebApplication` and `Person`) tells Google what the app is and who built it.
+- **Crawlable content:** `index.html` contains real text before JavaScript runs, and the setup screen has an FAQ written around what people search for.
+- **Sitemap:** `public/sitemap.xml`. Submit it in Google Search Console.
+
+## Author
+
+Built by [Shashank Nainwal](https://github.com/shashanknainwal).

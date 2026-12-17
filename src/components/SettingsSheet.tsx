@@ -3,6 +3,7 @@ import { DEFAULT_SYSTEM_PROMPT, type Settings } from '../lib/store';
 import { formatBytes } from '../lib/format';
 import { getModel } from '../lib/models';
 import { Button, Sheet } from './ui';
+import { SITE } from '../lib/site';
 
 function Segmented<T extends number | string>({
   label,
@@ -168,6 +169,18 @@ export function SettingsSheet({
           </Button>
           <p className="mt-2 text-xs text-faint">Chats and models are stored only in this browser. Clearing site data removes them.</p>
         </Field>
+
+        <div className="flex items-center justify-between gap-3 pt-4 text-sm text-muted">
+          <span>
+            Built by{' '}
+            <a href={SITE.authorUrl} className="font-medium text-ink hover:underline" rel="author">
+              {SITE.author}
+            </a>
+          </span>
+          <a href={SITE.repo} className="hover:text-ink hover:underline">
+            Source code
+          </a>
+        </div>
       </section>
     </Sheet>
   );

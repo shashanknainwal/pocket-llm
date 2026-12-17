@@ -5,6 +5,7 @@ import { modelFit, recommendModel } from '../lib/device';
 import { formatBytes, formatDuration } from '../lib/format';
 import { MODELS, getModel, type ModelSpec } from '../lib/models';
 import { DeviceSummary } from './DeviceSummary';
+import { FAQ, SITE } from '../lib/site';
 import { ModelList } from './ModelList';
 import { Button, Logo, ProgressBar } from './ui';
 
@@ -83,6 +84,37 @@ export function SetupScreen({ llm, onInstall, preselectId }: { llm: LLM; onInsta
             <h2 className="mb-3 mt-8 text-sm font-medium text-muted">This device</h2>
             <DeviceSummary device={device} />
           </section>
+
+          <section className="border-t border-line pt-8 lg:col-span-2 lg:mt-6" aria-labelledby="faq-title">
+            <h2 id="faq-title" className="text-[22px] font-semibold tracking-tight">
+              Questions
+            </h2>
+            <div className="mt-4 grid gap-x-12 lg:grid-cols-2">
+              {FAQ.map((f) => (
+                <details key={f.q} className="group border-b border-line py-1">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 font-medium [&::-webkit-details-marker]:hidden">
+                    <h3>{f.q}</h3>
+                    <span aria-hidden="true" className="text-xl leading-none text-faint transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-4 text-[15px] text-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <footer className="flex flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center sm:justify-between lg:col-span-2">
+            <span>
+              Built by{' '}
+              <a href={SITE.authorUrl} className="font-medium text-ink underline-offset-4 hover:underline" rel="author">
+                {SITE.author}
+              </a>
+            </span>
+            <a href={SITE.repo} className="underline-offset-4 hover:text-ink hover:underline">
+              Open source on GitHub
+            </a>
+          </footer>
         </div>
       </div>
 
