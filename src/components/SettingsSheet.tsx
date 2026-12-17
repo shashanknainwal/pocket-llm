@@ -4,6 +4,7 @@ import { formatBytes } from '../lib/format';
 import { getModel } from '../lib/models';
 import { Button, Sheet } from './ui';
 import { SITE } from '../lib/site';
+import type { ThemeApi, ThemePref } from '../lib/theme';
 
 function Segmented<T extends number | string>({
   label,
@@ -57,6 +58,7 @@ export function SettingsSheet({
   onManageModels,
   onClearChats,
   chatCount,
+  theme,
 }: {
   open: boolean;
   onClose: () => void;
@@ -67,6 +69,7 @@ export function SettingsSheet({
   onManageModels: () => void;
   onClearChats: () => void;
   chatCount: number;
+  theme: ThemeApi;
 }) {
   const promptId = useId();
   const tempId = useId();
@@ -75,6 +78,20 @@ export function SettingsSheet({
   return (
     <Sheet open={open} onClose={onClose} title="Settings">
       <section className="divide-y divide-line">
+        <Field label="Appearance">
+          <Segmented<ThemePref>
+            label="Appearance"
+            value={theme.pref}
+            onChange={theme.setPref}
+            options={[
+              { value: 'system', label: 'System' },
+              { value: 'light', label: 'Light' },
+              { value: 'dark', label: 'Dark' },
+            ]}
+          />
+          <p className="mt-2 text-xs text-faint">System follows your phone’s light or dark setting.</p>
+        </Field>
+
         <Field label="Model">
           <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2.5">
             <div>

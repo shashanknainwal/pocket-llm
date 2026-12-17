@@ -9,10 +9,12 @@ import { useChats } from './hooks/useChats';
 import { useLLM } from './hooks/useLLM';
 import { getModel, type ModelSpec } from './lib/models';
 import { loadSettings, saveSettings, type Settings } from './lib/store';
+import { useTheme } from './lib/theme';
 
 export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const llm = useLLM();
+  const theme = useTheme();
   const chats = useChats(settings, settings.modelId);
 
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -97,7 +99,7 @@ export default function App() {
   return (
     <>
       {!hasModel ? (
-        <SetupScreen llm={llm} onInstall={useModel} preselectId={settings.modelId} />
+        <SetupScreen llm={llm} onInstall={useModel} preselectId={settings.modelId} theme={theme} />
       ) : (
         <div className="flex h-full">
           <aside className="hidden w-72 shrink-0 border-r border-line lg:block">
@@ -113,6 +115,7 @@ export default function App() {
               onOpenModels={() => setModelsOpen(true)}
               onRetryLoad={() => model && llm.load(model, loadOpts)}
               onCopy={copy}
+              theme={theme}
             />
           </main>
         </div>
@@ -132,6 +135,7 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         settings={settings}
         onChange={updateSettings}
+        theme={theme}
         cached={llm.cached}
         webgpu={!!llm.device?.webgpu}
         chatCount={chats.chats.filter((c) => c.messages.length).length}

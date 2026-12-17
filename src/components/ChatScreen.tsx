@@ -3,7 +3,9 @@ import { AlertTriangle, ArrowDown, ChevronDown, Menu, Settings2, SquarePen } fro
 import type { Chats } from '../hooks/useChats';
 import type { Phase } from '../hooks/useLLM';
 import type { ModelSpec } from '../lib/models';
+import type { ThemeApi } from '../lib/theme';
 import { Composer } from './Composer';
+import { ThemeToggle } from './ThemeToggle';
 import { MessageView } from './MessageView';
 import { Button, IconButton, Logo, ProgressBar } from './ui';
 
@@ -39,6 +41,7 @@ export function ChatScreen({
   onOpenModels,
   onRetryLoad,
   onCopy,
+  theme,
 }: {
   chats: Chats;
   phase: Phase;
@@ -48,6 +51,7 @@ export function ChatScreen({
   onOpenModels: () => void;
   onRetryLoad: () => void;
   onCopy: (t: string) => void;
+  theme: ThemeApi;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(true);
@@ -84,6 +88,7 @@ export function ChatScreen({
             <ChevronDown size={16} className="shrink-0 text-faint" />
           </button>
           <div className="flex-1 max-lg:hidden" />
+          <ThemeToggle theme={theme} />
           <IconButton label="New chat" onClick={chats.startNew}>
             <SquarePen size={19} />
           </IconButton>

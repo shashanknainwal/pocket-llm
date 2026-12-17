@@ -5,6 +5,8 @@ import { modelFit, recommendModel } from '../lib/device';
 import { formatBytes, formatDuration } from '../lib/format';
 import { MODELS, getModel, type ModelSpec } from '../lib/models';
 import { DeviceSummary } from './DeviceSummary';
+import { ThemeToggle } from './ThemeToggle';
+import type { ThemeApi } from '../lib/theme';
 import { FAQ, SITE } from '../lib/site';
 import { ModelList } from './ModelList';
 import { Button, Logo, ProgressBar } from './ui';
@@ -14,7 +16,17 @@ const points = [
   { icon: WifiOff, title: 'Works offline', body: 'Download a model once over Wi-Fi. After that, airplane mode is fine.' },
 ];
 
-export function SetupScreen({ llm, onInstall, preselectId }: { llm: LLM; onInstall: (m: ModelSpec) => void; preselectId?: string | null }) {
+export function SetupScreen({
+  llm,
+  onInstall,
+  preselectId,
+  theme,
+}: {
+  llm: LLM;
+  onInstall: (m: ModelSpec) => void;
+  preselectId?: string | null;
+  theme: ThemeApi;
+}) {
   const { device, phase, cached } = llm;
   const recommended = useMemo(() => (device ? recommendModel(MODELS, device) : undefined), [device]);
   const [selectedId, setSelectedId] = useState<string | null>(preselectId ?? null);
@@ -34,7 +46,8 @@ export function SetupScreen({ llm, onInstall, preselectId }: { llm: LLM; onInsta
           <section className="pt-6 lg:col-start-1 lg:row-start-1 lg:pt-14">
             <div className="flex items-center gap-2.5">
               <Logo size={30} />
-              <span className="text-[17px] font-semibold tracking-tight">Pocket LLM</span>
+              <span className="flex-1 text-[17px] font-semibold tracking-tight">Pocket LLM</span>
+              <ThemeToggle theme={theme} className="-mr-2" />
             </div>
             <h1 className="mt-6 text-[34px] lg:mt-8 font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[44px]">
               An AI assistant that runs on your phone.

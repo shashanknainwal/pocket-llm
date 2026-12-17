@@ -3,7 +3,7 @@
 @import '@fontsource-variable/geist-mono';
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #fafaf9;
   --panel: #ffffff;
   --sunken: #f1f1ef;
@@ -25,28 +25,27 @@
   --shadow: 0 1px 2px rgb(16 16 20 / 0.06), 0 8px 24px -12px rgb(16 16 20 / 0.18);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c0c0d;
-    --panel: #141416;
-    --sunken: #1a1a1d;
-    --line: #262629;
-    --line-strong: #34343a;
-    --ink: #f3f3f4;
-    --muted: #a0a0a8;
-    --faint: #6e6e76;
-    --accent: #6f85ff;
-    --accent-hover: #8597ff;
-    --accent-soft: #1c2140;
-    --accent-ink: #0c0c0d;
-    --good: #4cc47d;
-    --good-soft: #13281b;
-    --warn: #f0a54a;
-    --warn-soft: #2d2010;
-    --bad: #ff7070;
-    --bad-soft: #301414;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c0c0d;
+  --panel: #141416;
+  --sunken: #1a1a1d;
+  --line: #262629;
+  --line-strong: #34343a;
+  --ink: #f3f3f4;
+  --muted: #a0a0a8;
+  --faint: #6e6e76;
+  --accent: #6f85ff;
+  --accent-hover: #8597ff;
+  --accent-soft: #1c2140;
+  --accent-ink: #0c0c0d;
+  --good: #4cc47d;
+  --good-soft: #13281b;
+  --warn: #f0a54a;
+  --warn-soft: #2d2010;
+  --bad: #ff7070;
+  --bad-soft: #301414;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {

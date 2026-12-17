@@ -26,8 +26,20 @@
     <meta name="twitter:image" content="https://shashanknainwal.github.io/pocket-llm/og-image.png" />
 
     <!-- App install -->
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the saved theme before first paint, so there's no flash of the wrong colours. -->
+    <script>
+      (function () {
+        var t = 'light';
+        try {
+          var p = localStorage.getItem('pocket.theme');
+          t = p === 'dark' || (p !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0c0c0d' : '#fafaf9';
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
